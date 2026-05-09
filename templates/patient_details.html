@@ -1,0 +1,93 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Patient Details</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body class="bg-shell">
+    <main class="page">
+      <section class="hero-card popup-hero">
+        <div class="hero-copy">
+          <div class="hero-badge">Hospital Management App</div>
+          <h1>Patient Details</h1>
+          <p>Step 2 of the flow. Enter patient information before prediction and exercise guidance.</p>
+          <div class="hero-pills">
+            <span class="pill-chip">Step 2 of 3</span>
+            <span class="pill-chip">Patient intake</span>
+            <span class="pill-chip">Bone density review</span>
+          </div>
+        </div>
+        <div class="hero-art">
+          <img src="/static/hospital-hero.svg" alt="Hospital illustration">
+        </div>
+      </section>
+
+      <section class="form-card">
+        <div class="section-title section-title-row">
+          <div>
+            <h2>Patient Intake Form</h2>
+            <p>Fill the details carefully so the prediction page can show proper guidance.</p>
+          </div>
+          <div class="section-tag">Step 2 of 3</div>
+        </div>
+
+        <form class="patient-form" method="post" action="/predict">
+          <div class="grid two-col">
+            <label><span>Patient name</span><input type="text" name="name" placeholder="Enter full name" required></label>
+            <label><span>Age</span><input type="number" name="age" placeholder="Age" required></label>
+          </div>
+
+          <div class="grid three-col">
+            <label><span>Gender</span>
+              <select name="gender" required>
+                <option value="">Select</option>
+                <option>Female</option>
+                <option>Male</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label><span>Contact number</span><input type="text" name="contact" placeholder="Phone or mobile"></label>
+            <label><span>City / location</span><input type="text" name="location" placeholder="Your city"></label>
+          </div>
+
+          <div class="grid two-col">
+            <label><span>Pain area</span><input type="text" name="pain_area" placeholder="Example: left knee, thigh, calf"></label>
+            <label><span>Current symptoms</span><input type="text" name="symptoms" placeholder="Pain, swelling, stiffness, weakness"></label>
+          </div>
+
+          <div class="grid two-col">
+            <label><span>Previous injury or surgery</span><input type="text" name="injury_history" placeholder="Any fracture, injury, or surgery"></label>
+            <label><span>Current medicines</span><input type="text" name="medications" placeholder="Steroids, calcium, vitamin D, etc."></label>
+          </div>
+
+          <div class="grid two-col">
+            <label><span>T-score (leg)</span><input type="text" name="tscore" required placeholder="Example: -2.8"></label>
+            <label><span>Unique question: how many minutes can the patient walk comfortably?</span><input type="number" name="walk_minutes" min="0" placeholder="Minutes"></label>
+          </div>
+
+          <button class="primary-btn" type="submit">Go to Prediction Page</button>
+        </form>
+      </section>
+
+      <section class="feature-strip">
+        <article class="feature-card glow-cyan">
+          <h3>Patient history</h3>
+          <p>Collect pain area, symptoms, medicines, and injury details.</p>
+        </article>
+        <article class="feature-card glow-coral">
+          <h3>Walk comfort</h3>
+          <p>The walking time question helps show how severe the leg issue may be.</p>
+        </article>
+        <article class="feature-card glow-lime">
+          <h3>Prediction ready</h3>
+          <p>Submit the form to move to the prediction page next.</p>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>
