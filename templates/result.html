@@ -1,0 +1,146 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bone Density Measurement in Leg</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body class="bg-shell">
+    <main class="page result-layout">
+      <section class="hero-card result-hero popup-hero">
+        <div class="hero-copy">
+          <div class="hero-badge">Assessment Report</div>
+          <h1>Bone Density Measurement in Leg</h1>
+          <p>The result below uses the entered leg T-score and patient details to suggest next steps.</p>
+          <div class="hero-pills">
+            <span class="pill-chip">Step 3 of 3</span>
+            <span class="pill-chip">Prediction page</span>
+            <span class="pill-chip">Exercise popup</span>
+          </div>
+          <div class="result-status {{ result.level|lower }}">{{ result.level }} - {{ result.label }}</div>
+        </div>
+        <div class="hero-art hero-art-tight">
+          <img src="/static/scan-room.svg" alt="Medical scan room illustration">
+        </div>
+      </section>
+
+      <section class="presentation-bar info-card">
+        <div>
+          <div class="section-title">
+            <h2>Prediction Presentation</h2>
+            <p>Play the exercise explanation like a guided hospital demo.</p>
+          </div>
+        </div>
+        <div class="presentation-actions">
+          <button class="primary-btn" type="button" id="play-presentation">Play Voice Demo</button>
+          <button class="secondary-btn" type="button" id="stop-presentation">Stop Demo</button>
+          <button class="secondary-btn" type="button" data-modal-target="exercise-modal">Open Exercise Modal</button>
+        </div>
+      </section>
+
+      <section class="presentation-stage info-card" aria-live="polite">
+        <div class="stage-copy">
+          <div class="stage-badge">Exercise video style</div>
+          <h2 id="slide-title">Male exercise example</h2>
+          <p id="slide-description">Supported squats for leg strength and stability.</p>
+          <p class="stage-subtitle" id="slide-narration">Press play to hear and watch the exercise explanation move like a short presentation.</p>
+        </div>
+        <div class="stage-visual">
+          <img id="slide-image" src="/static/male-squat.svg" alt="Male squat exercise example">
+        </div>
+      </section>
+
+      <section class="result-grid">
+        <article class="info-card">
+          <div class="section-title">
+            <h2>Patient Details</h2>
+            <p>Presented in a cleaner dashboard format for hospital-style review.</p>
+          </div>
+          <div class="detail-grid">
+            <div class="detail-pill"><span>Name</span><strong>{{ name or 'Not provided' }}</strong></div>
+            <div class="detail-pill"><span>Age</span><strong>{{ age or 'Not provided' }}</strong></div>
+            <div class="detail-pill"><span>Gender</span><strong>{{ gender or 'Not provided' }}</strong></div>
+            <div class="detail-pill"><span>Contact</span><strong>{{ contact or 'Not provided' }}</strong></div>
+            <div class="detail-pill"><span>Pain area</span><strong>{{ pain_area or 'Not provided' }}</strong></div>
+            <div class="detail-pill"><span>Symptoms</span><strong>{{ symptoms or 'Not provided' }}</strong></div>
+            <div class="detail-pill"><span>Injury / surgery history</span><strong>{{ injury_history or 'Not provided' }}</strong></div>
+            <div class="detail-pill"><span>Current medicines</span><strong>{{ medications or 'Not provided' }}</strong></div>
+            <div class="detail-pill"><span>Walking comfort</span><strong>{{ walk_minutes or 'Not provided' }} minutes</strong></div>
+            <div class="detail-pill"><span>Location</span><strong>{{ location or 'Not provided' }}</strong></div>
+          </div>
+        </article>
+
+        <article class="info-card accent-card">
+          <div class="section-title">
+            <h2>Doctor Guidance</h2>
+            <p>Suggestions for food, movement, and scan planning.</p>
+          </div>
+          <div class="advice-stack">
+            {% for a in result.advice %}
+              <div class="advice-card">{{ a }}</div>
+            {% endfor %}
+          </div>
+
+          {% if result.critical %}
+            <div class="critical-box">Critical stage detected. Please consult a specialist promptly.</div>
+          {% endif %}
+
+          {% if doctor_search %}
+            <a class="link-btn" href="{{ doctor_search }}" target="_blank">Find nearby orthopedic specialist</a>
+          {% endif %}
+
+          <div class="scan-note">Recommended scans for painful areas: DEXA, X-ray, or MRI as advised by the clinician.</div>
+
+          <div class="exercise-section">
+            <h3>Suggested leg exercises</h3>
+            <div class="exercise-grid">
+              <figure class="exercise-card exercise-blue" data-slide-title="Male exercise example" data-slide-description="Supported squats for leg strength and stability." data-slide-image="/static/male-squat.svg" data-slide-narration="For a male exercise example, start with supported squats. Keep the back straight, bend the knees slowly, and rise with control to build leg strength.">
+                <img src="/static/male-squat.svg" alt="Male squat exercise example">
+                <figcaption>Male exercise example: supported squat for leg strength</figcaption>
+              </figure>
+              <figure class="exercise-card exercise-coral" data-slide-title="Female exercise example" data-slide-description="Heel raises for calf support and balance." data-slide-image="/static/female-heel-raise.svg" data-slide-narration="For a female exercise example, use heel raises. Lift the heels gently, pause for balance, and lower slowly to strengthen the calf muscles.">
+                <img src="/static/female-heel-raise.svg" alt="Female heel raise exercise example">
+                <figcaption>Female exercise example: heel raises for calf support</figcaption>
+              </figure>
+              <figure class="exercise-card exercise-green" data-slide-title="Balance exercise" data-slide-description="Gentle mobility for the leg and knee." data-slide-image="/static/balance-leg.svg" data-slide-narration="For balance and mobility, practice gentle leg movement. Keep the body steady, move slowly, and stop if pain increases.">
+                <img src="/static/balance-leg.svg" alt="Balance and mobility exercise example">
+                <figcaption>Balance example: gentle mobility for the leg</figcaption>
+              </figure>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <a class="back-link" href="/">Back to login page</a>
+    </main>
+
+    <div class="modal-overlay" id="exercise-modal" aria-hidden="true">
+      <div class="modal-card modal-scan-card exercise-modal">
+        <button class="modal-close" type="button" data-close-modal aria-label="Close popup">×</button>
+        <div class="modal-badge modal-badge-warm">Exercise Popup</div>
+        <h2>Hospital Exercise Guidance</h2>
+        <p>This is the final exercise modal shown after prediction. It highlights one clear male and one female example plus a balance option.</p>
+        <div class="exercise-modal-grid">
+          <figure class="exercise-card exercise-blue">
+            <img src="/static/male-squat.svg" alt="Male squat exercise example">
+            <figcaption>Male example</figcaption>
+          </figure>
+          <figure class="exercise-card exercise-coral">
+            <img src="/static/female-heel-raise.svg" alt="Female heel raise exercise example">
+            <figcaption>Female example</figcaption>
+          </figure>
+          <figure class="exercise-card exercise-green">
+            <img src="/static/balance-leg.svg" alt="Balance and mobility exercise example">
+            <figcaption>Balance exercise</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
